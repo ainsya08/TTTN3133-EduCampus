@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduCampus - Flaw 4</title>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .panel {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 2px 8px #cccccc;
+        }
+
+        .vulnerable {
+            border-top: 5px solid #c62828;
+        }
+
+        .secure {
+            border-top: 5px solid #2e7d32;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .vulnerable button {
+            background-color: #c62828;
+        }
+
+        .secure button {
+            background-color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>EduCampus Student Portal</h1>
+    <h2>Flaw 4 - Stack Leaks and Log Forging</h2>
+
+    <div class="container">
+
+        <!-- Vulnerable Version -->
+        <div class="panel vulnerable">
+
+            <h3>Vulnerable Grade Update</h3>
+
+            <form action="vulnerable/api/grades/update"
+                  method="POST">
+
+                <label>Student ID:</label>
+                <textarea name="student_id"
+                          rows="4" required></textarea>
+
+                <label>Grade:</label>
+                <input type="text" name="grade" required>
+
+                <button type="submit">
+                    Update Grade
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Secure Version -->
+        <div class="panel secure">
+
+            <h3>Secure Grade Update</h3>
+
+            <form action="secure/api/grades/update"
+                  method="POST">
+
+                <label>Student ID:</label>
+                <textarea name="student_id"
+                          rows="4" required></textarea>
+
+                <label>Grade:</label>
+                <input type="text" name="grade" required>
+
+                <button type="submit">
+                    Update Grade
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
