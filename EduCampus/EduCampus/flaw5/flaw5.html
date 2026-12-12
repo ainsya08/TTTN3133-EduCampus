@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Flaw 5 - SQL Injection</title>
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+
+        <h1>EduCampus</h1>
+
+        <h2>Flaw 5: SQL Injection in Grade Analytics</h2>
+
+        <hr>
+
+        <!-- Vulnerable Version -->
+
+        <h3>Vulnerable Version</h3>
+
+        <p>Uses dynamic SQL without input validation.</p>
+
+        <form action="vulnerable/analytics/grades" method="GET">
+
+            <label>Course ID:</label>
+
+            <input type="text" name="course_id" required>
+
+            <button type="submit">View Grades</button>
+
+        </form>
+
+        <hr>
+
+        <!-- Secure Version -->
+
+        <h3>Secure Version</h3>
+
+        <p>Uses PreparedStatement and input validation.</p>
+
+        <form action="secure/analytics/grades" method="GET">
+
+            <label>Course ID:</label>
+
+            <input type="text" name="course_id" required>
+
+            <button type="submit">View Grades</button>
+
+        </form>
+
+        <hr>
+
+        <!-- Testing Instructions -->
+
+        <h3>Testing Inputs</h3>
+
+        <p>Normal Input: 101</p>
+
+        <p>Attack Input: 101 OR 1=1</p>
+
+        <hr>
+
+        <a href="index.html">Back to Home</a>
+
+    </body>
+</html>

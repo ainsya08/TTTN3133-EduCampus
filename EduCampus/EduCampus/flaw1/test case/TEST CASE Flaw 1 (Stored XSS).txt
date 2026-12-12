@@ -1,0 +1,29 @@
+TEST CASE: Flaw 1 (Stored XSS)
+
+TC1-01 (Normal Input)
+
+Vulnerable: Comment is saved and displayed successfully.
+
+Secure: Comment is saved and displayed successfully.
+
+Status: PASSED
+
+TC1-02 (Basic XSS Payload)
+
+Payload: <script>alert('Hacked')</script>
+
+Vulnerable: The browser executes the script and a pop-up alert appears.
+
+Secure: The script is displayed as plain text. The pop-up is blocked.
+
+Status: FIXED
+
+TC1-03 (Image Tag XSS Payload)
+
+Payload: <img src=x onerror=alert('XSS')>
+
+Vulnerable: The browser attempts to load a broken image and executes the script on error.
+
+Secure: The payload is encoded and displayed as harmless plain text.
+
+Status: FIXED

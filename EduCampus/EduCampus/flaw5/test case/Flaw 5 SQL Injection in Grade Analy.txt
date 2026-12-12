@@ -1,0 +1,6 @@
+Flaw 5: SQL Injection in Grade Analytics
+Test ID	Test case	Expected vulnerable result	Expected secure result
+TC5-01	Valid course ID	Displays requested course records	Displays requested course records
+TC5-02	SQL injection input	Potential unauthorized data disclosure	SQL injection prevented
+TC5-03	Invalid course ID format	Potential database error	Invalid input rejected
+TC5-04	Non-existent course ID	No records found	No records found

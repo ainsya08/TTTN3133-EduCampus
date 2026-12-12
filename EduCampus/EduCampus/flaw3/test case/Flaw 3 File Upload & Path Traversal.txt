@@ -1,0 +1,3 @@
+Flaw 3: File Upload & Path Traversal
+1. Malicious File Upload: The vulnerable code successfully uploads the hack.jsp file without any restrictions. The secure code blocks the file and returns ERROR 400: Invalid file type!. Status: FIXED.
+2. Legitimate File Upload: The vulnerable code saves the image using its original filename, which is vulnerable to overwriting. The secure code accepts the file but sanitizes the filename and renames it to a random UUID. Status: FIXED.

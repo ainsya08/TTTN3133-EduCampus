@@ -1,0 +1,7 @@
+Flaw 4: Stack Leaks and Log Forging
+Test ID	Test case	Expected vulnerable result	Expected secure result
+TC4-01	Valid student ID and grade	Grade updated successfully	Grade updated successfully
+TC4-02	Invalid grade data type	Java stack trace exposed	Generic error message displayed
+TC4-03	Log forging input	Unsanitized input may manipulate logs	Invalid input rejected
+TC4-04	Grade outside permitted range	Invalid grade may be accepted	Invalid grade rejected
+TC4-05	Server log inspection	Unsanitized log entries	Safe and sanitized log entries

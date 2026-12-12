@@ -1,0 +1,3 @@
+Flaw 2: Session Fixation & No Timeouts
+1. Session Fixation: The vulnerable code accepts the URL parameter ?sessionid=ATTACKER123 without changing the session ID upon login. The secure code invalidates the old ID and generates a new random UUID after login. Status: FIXED.
+2. No Timeouts: The vulnerable code allows the session to remain active indefinitely without expiring. The secure code automatically expires the session after 15 minutes of inactivity. Status: FIXED.

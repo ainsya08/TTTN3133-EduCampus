@@ -1,0 +1,19 @@
+Test Case – Flaw 6: Hardcoded Database Password
+
+| Item | Description |
+|---|---|
+| Test Case ID | TC06 |
+| Test Case Name | Database Credential Exposure |
+| Objective | To verify that database credentials are securely stored and not exposed in the Java source code. |
+| Test Input | Execute the vulnerable and secure database connection implementations. |
+| Expected Result (Vulnerable) | Database username and password are visible directly in the Java source code. |
+| Expected Result (Secure) | Database credentials are retrieved using environment variables instead of being hardcoded in the source code. |
+| Actual Result | The vulnerable version exposes database credentials, while the secure version retrieves credentials from environment variables. |
+| Status | Pass |
+
+**Testing Evidence:**
+- Vulnerable Version: Database credentials are directly declared in the Java source code.
+- Secure Version: Database credentials are retrieved using `System.getenv()`.
+- Connection Test: Both implementations are executed to verify their connection to the MySQL database.
+
+**Expected Outcome:** The secure implementation connects successfully to the MySQL database without exposing credentials directly in the source code.
